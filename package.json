@@ -1,0 +1,38 @@
+{
+  "name": "repair-photo-reports",
+  "version": "1.0.0",
+  "description": "Branded repair photo reports for service shops",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "astro dev --host 0.0.0.0",
+    "build": "astro build",
+    "check": "astro check",
+    "start": "node dist/server/entry.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/drakeg/repair-photo-reports.git"
+  },
+  "keywords": [],
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/drakeg/repair-photo-reports/issues"
+  },
+  "homepage": "https://github.com/drakeg/repair-photo-reports#readme",
+  "dependencies": {
+    "@astrojs/node": "11.1.15",
+    "astro": "7.4.14",
+    "better-auth": "1.7.29",
+    "pdfkit": "0.21.0",
+    "pg": "8.23.1",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/node": "26.6.11",
+    "@types/pdfkit": "0.17.7",
+    "@types/pg": "8.23.1",
+    "typescript": "6.0.3"
+  }
+}
