@@ -3,3 +3,7 @@ dist/
 .astro/
 .env
 media/
+
+.vercel/
+.env.*
+!.env.example
