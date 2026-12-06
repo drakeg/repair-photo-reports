@@ -19,3 +19,11 @@ Developed by Mad Mallard Solutions.
 
 ## Vercel and Neon
 Import this repository into Vercel as an Astro project. Connect a dedicated Neon PostgreSQL database using the Marketplace integration or an existing Neon account. Set DATABASE_URL to the pooled TLS connection string and reserve DATABASE_URL_UNPOOLED for migrations. Set BETTER_AUTH_SECRET to a strong random secret and BETTER_AUTH_URL to the canonical HTTPS deployment origin. Keep preview databases separate from production. Do not expose the application to customer data until migrations, owner provisioning and tenant authorization are tested. Vercel uses its official Astro adapter automatically; Docker retains the standalone Node adapter. Persistent photos and PDFs will require private durable storage rather than the Vercel filesystem.
+
+## Documentation
+- [Architecture](docs/ARCHITECTURE.md)
+- [Deployment](docs/DEPLOYMENT.md)
+- [Security](docs/SECURITY.md)
+- [API](docs/API.md)
+- [Testing](docs/TESTING.md)
+- [Product and pilot](docs/PRODUCT.md)
