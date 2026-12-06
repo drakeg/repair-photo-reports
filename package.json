@@ -22,6 +22,7 @@
   "homepage": "https://github.com/drakeg/repair-photo-reports#readme",
   "dependencies": {
     "@astrojs/node": "11.1.15",
+    "@astrojs/vercel": "12.0.0",
     "astro": "7.4.14",
     "better-auth": "1.7.29",
     "pdfkit": "0.21.0",

@@ -1,0 +1,2 @@
+# Product and pilot
+Target independent RV, automotive and diesel repair shops. Start with mobile RV repair. Reduce time spent assembling customer evidence and explaining findings. Pilot hypothesis: $29 per shop per month, subject to storage costs and willingness to pay. Measure report preparation time, completion rate, customer comprehension and paid conversion. No demand or revenue has been validated. Native integrations and billing follow the core workflow.

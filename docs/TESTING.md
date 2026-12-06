@@ -1,0 +1,2 @@
+# Verification
+Run npm ci, npm run check, npm run build and DEPLOY_TARGET=vercel npm run build. CI also builds the Docker image. Required acceptance tests before pilot: secure owner setup, login/logout/revocation, role denial, cross-shop access denial, mobile capture/upload/retry, review/publish, multipage PDF and metadata stripping, immutable revisions, API scopes and webhook signatures. Test RV, automotive and diesel jobs. Physical phone and printed PDF checks remain pending.
