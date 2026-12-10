@@ -8,7 +8,8 @@
     "dev": "astro dev --host 0.0.0.0",
     "build": "astro build",
     "check": "astro check",
-    "start": "node dist/server/entry.mjs"
+    "start": "node dist/server/entry.mjs",
+    "migrate": "node scripts/migrate.mjs"
   },
   "repository": {
     "type": "git",
@@ -35,5 +36,9 @@
     "@types/pdfkit": "0.17.7",
     "@types/pg": "8.23.1",
     "typescript": "6.0.3"
+  },
+  "overrides": {
+    "path-to-regexp": "6.3.0",
+    "tar": "8.1.4"
   }
 }
