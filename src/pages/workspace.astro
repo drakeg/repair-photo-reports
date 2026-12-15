@@ -1,0 +1,32 @@
+---
+import {auth,db} from "../lib/auth";
+const session=await auth.api.getSession({headers:Astro.request.headers});
+if(!session)return Astro.redirect("/");
+Astro.response.headers.set("Cache-Control","no-store");
+const shops=(await db.query("SELECT s.id,s.name,m.role,m.permissions FROM shops s JOIN shop_memberships m ON m.shop_id=s.id WHERE m.user_id=$1 ORDER BY s.name",[session.user.id])).rows;
+---
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Repair workspace</title></head><body>
+<header><strong>Repair workspace</strong><button id="logout">Sign out</button></header>
+<main><h1>Repair jobs</h1><p>Signed in as {session.user.name}</p>
+{shops.length===0?<p>No shop membership has been assigned. Contact your administrator.</p>:<><label>Shop <select id="shop">{shops.map(s=><option value={s.id} data-create={s.role==="owner"||s.permissions.includes("jobs:create")?"yes":"no"}>{s.name}</option>)}</select></label>
+<form id="create" hidden><h2>New repair job</h2><label>Job title<input name="title" required maxlength="200"/></label><label>Vehicle type<select name="vehicle_type"><option value="rv">RV</option><option value="auto">Automotive</option><option value="diesel">Diesel / fleet</option></select></label><button>Create job</button></form><p id="status" role="status"></p><ul id="jobs"></ul></>}
+</main><footer>Developed by Mad Mallard Solutions</footer></body></html>
+<script>
+const shop=document.querySelector<HTMLSelectElement>("#shop");
+const form=document.querySelector<HTMLFormElement>("#create");
+const status=document.querySelector("#status");
+const jobs=document.querySelector("#jobs");
+async function load(){
+ if(!shop||!jobs||!status)return;
+ const id=shop.value; if(form)form.hidden=shop.selectedOptions[0]?.dataset.create!=="yes";
+ jobs.replaceChildren();status.textContent="Loading jobs…";
+ try{const r=await fetch("/api/v1/shops/"+id+"/jobs");if(!r.ok)throw Error();const data=await r.json();if(shop.value!==id)return;status.textContent=data.jobs.length?"":"No repair jobs yet.";for(const j of data.jobs){const li=document.createElement("li");li.textContent=j.title+" — "+j.vehicle_type+" · "+j.status;jobs.append(li);}}catch{status.textContent="Unable to load jobs. Try again.";}
+}
+shop?.addEventListener("change",load);
+form?.addEventListener("submit",async e=>{e.preventDefault();if(!shop||!status)return;try{const r=await fetch("/api/v1/shops/"+shop.value+"/jobs",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.fromEntries(new FormData(form)))});if(!r.ok)throw Error();form.reset();await load();}catch{status.textContent="Unable to create job. Try again.";}});
+document.querySelector("#logout")?.addEventListener("click",async()=>{const r=await fetch("/api/auth/sign-out",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"});if(r.ok)location.href="/";});
+load();
+</script>
+<style>
+:global(body){margin:0;font:16px system-ui;color:#202722;background:#f4f5f3}header{display:flex;justify-content:space-between;align-items:center;padding:16px 5%;background:white;border-bottom:1px solid #d9ded9}main{max-width:850px;margin:auto;padding:24px}form,li{background:white;border:1px solid #d9ded9;padding:16px;margin:16px 0;border-radius:6px}label{display:block;margin:12px 0}input,select,button{font:inherit;padding:10px;max-width:100%;box-sizing:border-box}input{display:block;width:100%}button{background:#244b3a;color:white;border:0;border-radius:4px}ul{list-style:none;padding:0}footer{text-align:center;font-size:13px;color:#56615a}
+</style>
