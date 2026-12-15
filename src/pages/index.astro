@@ -1,9 +1,10 @@
 ---
 import { auth } from "../lib/auth";
 const session = await auth.api.getSession({headers: Astro.request.headers});
+if (session) return Astro.redirect("/workspace");
 ---
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Repair reports</title></head>
-<body><main><h1>Repair reports</h1>{session ? <p>Signed in as {session.user.name}</p> : <form id="login"><h2>Sign in</h2><label>Email<input name="email" type="email" autocomplete="username" required/></label><label>Password<input name="password" type="password" autocomplete="current-password" required/></label><button>Sign in</button><p id="error" role="alert"></p></form>}</main><footer>Developed by Mad Mallard Solutions</footer></body></html>
+<body><main><h1>Repair reports</h1><form id="login"><h2>Sign in</h2><label>Email<input name="email" type="email" autocomplete="username" required/></label><label>Password<input name="password" type="password" autocomplete="current-password" required/></label><button>Sign in</button><p id="error" role="alert"></p></form></main><footer>Developed by Mad Mallard Solutions</footer></body></html>
 <script>
 document.querySelector<HTMLFormElement>("#login")?.addEventListener("submit",async e=>{
  e.preventDefault(); const form=e.currentTarget as HTMLFormElement;

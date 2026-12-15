@@ -1,2 +1,4 @@
 # REST API
 Base path /api/v1. Currently implemented: GET /health, returning 200 when PostgreSQL responds and 503 otherwise. Authentication endpoints live under /api/auth. Planned integration endpoints: jobs, photos, findings, submit, publish, reports, PDF downloads, templates and webhooks. Use shop-scoped credentials and explicit permissions; external IDs are unique within each integration. Document pagination, validation errors, idempotency, rate limits and webhook signatures in OpenAPI as endpoints ship. No third-party connector is currently implemented.
+
+Implemented session-authenticated GET and POST /api/v1/shops/{shopId}/jobs. GET lists assigned jobs unless the member has jobs:read_all; POST requires jobs:create and same-origin requests. Owner has both permissions. External API credentials remain pending.
